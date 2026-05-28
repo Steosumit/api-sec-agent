@@ -1,0 +1,17 @@
+services:
+  api-sec-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: api-sec-agent-dev
+    volumes:
+      - .:/app
+      - /app/.venv  # Avoid overriding the container virtual env / python path if mounting locally
+    env_file:
+      - .env
+    environment:
+      - PYTHONUNBUFFERED=1
+    ports:
+      - "8000:8000"
+    stdin_open: true
+    tty: true

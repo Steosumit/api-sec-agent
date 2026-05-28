@@ -1,0 +1,26 @@
+[project]
+name = "api-sec-agent"
+version = "0.1.0"
+description = "A multi-agentic workflow to automate API testing and report preparation."
+authors = [{ name = "Steosumit" }]
+dependencies = [
+    "crewai[tools]>=1.14",
+    "crewai-tools>=0.1.0",
+    "mcp[cli]>=0.1.0",
+    "playwright>=1.40.0",
+    "httpx>=0.25.0",
+    "pydantic>=2.0.0",
+    "python-dotenv>=1.0.0",
+    "rich>=13.0.0",
+    "jinja2>=3.1.0",
+    "google-genai>=0.1.0",
+    "pyyaml>=6.0.0",
+]
+requires-python = ">=3.11"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+api-sec-agent = "api_sec_agent.main:main"

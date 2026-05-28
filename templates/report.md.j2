@@ -1,0 +1,90 @@
+# {{ title }}
+
+**Target Base URL:** {{ target_url }}  
+**Scan Date:** {{ scan_date }}  
+**Methodology:** {{ methodology }}
+
+---
+
+## 1. Executive Summary
+
+{{ executive_summary }}
+
+---
+
+## 2. Scope of Assessment
+
+The following endpoints were assessed during the discovery phase:
+
+{% for endpoint in scope %}
+* `{{ endpoint }}`
+{% endfor %}
+
+---
+
+## 3. Risk Profile & Statistics
+
+### Risk Levels Discovered
+| Severity | Count |
+|----------|-------|
+| Critical | {{ risk_summary.get('Critical', 0) }} |
+| High | {{ risk_summary.get('High', 0) }} |
+| Medium | {{ risk_summary.get('Medium', 0) }} |
+| Low | {{ risk_summary.get('Low', 0) }} |
+| Informational | {{ risk_summary.get('Informational', 0) }} |
+
+### OWASP API Top 10 Coverage
+| OWASP Category | Assessment Status |
+|----------------|-------------------|
+{% for category, status in owasp_coverage.items() %}
+| {{ category }} | **{{ status }}** |
+{% endfor %}
+
+---
+
+## 4. Detailed Vulnerability Findings
+
+{% set vuln_findings = [] %}
+{% for finding in findings %}
+  {% if finding.status == 'vulnerable' %}
+    {% set _ = vuln_findings.append(finding) %}
+  {% endif %}
+{% endfor %}
+
+{% if vuln_findings|length == 0 %}
+No vulnerabilities were identified during the assessment.
+{% else %}
+{% for finding in vuln_findings %}
+### [{{ finding.severity }}] {{ finding.title }}
+
+* **OWASP API Category:** {{ finding.owasp_category }}
+* **Target Endpoint:** `{{ finding.endpoint }}`
+* **CVSS v3.1 Score:** {{ finding.cvss_score or 'N/A' }}
+
+#### Description
+{{ finding.description }}
+
+#### Evidence
+```http
+{{ finding.evidence }}
+```
+
+#### Steps to Reproduce
+{% for step in finding.reproduction_steps %}
+{{ loop.index }}. {{ step }}
+{% endfor %}
+
+#### Remediation Recommendations
+{{ finding.remediation }}
+
+---
+{% endfor %}
+{% endif %}
+
+---
+
+## 5. Security Recommendations
+
+{% for recommendation in recommendations %}
+- [ ] {{ recommendation }}
+{% endfor %}

@@ -1,0 +1,44 @@
+enumerate_task:
+  description: >
+    Crawl the target base URL '{base_url}' using the Browser Crawler tool to capture Fetch/XHR traffic.
+    Optionally, run the Ffuf Fuzzer tool with the wordlist '{wordlist_path}' if provided.
+    Compile and de-duplicate all discovered endpoints, saving the result.
+  expected_output: >
+    A JSON-formatted list of discovered API endpoints, each conforming to the EndpointInfo schema.
+  agent: enumeration_agent
+
+workflow_task:
+  description: >
+    Analyze the discovered API endpoints from the enumeration step.
+    Construct and sequence the endpoints into the top 3 logical workflow paths representing common usage like
+    (e.g., registration -> login -> update profile -> delete account).
+    Describe the purpose, step order, and carry-forward parameters (like Authorization tokens) for each step.
+  expected_output: >
+    A list of top 3 WorkflowSequence JSON objects representing business logic flows.
+  agent: workflow_agent
+
+primary_test_task:
+  description: >
+    Using the defined workflows and endpoints, systematically assess each endpoint against the OWASP API Top 10.
+    Flag any possible vulnerabilities by looking at the request and response pairs.
+    Then, invoke the specific testing tools (BOLATool, AuthBypassTool, MassAssignmentTool, RateLimitTool, SSRFTool, SecurityMisconfigTool) to gather request/response evidence.
+    Evaluate the evidence and produce a structured assessment (VulnerabilityFinding, NoVulnerabilityFound, or UnableToAssess) for each target endpoint.
+  expected_output: >
+    A list of EndpointAssessment JSON records detailing vulnerabilities or secure states for each endpoint.
+  agent: primary_testing_agent
+
+secondary_test_task:
+  description: >
+    Conduct autonomous exploitation and validation tests against suspected endpoints using the MCP tools
+    (e.g., sqlmap, nuclei) to confirm or escalate primary findings.
+  expected_output: >
+    Additional validation evidence log and risk escalation status.
+  agent: secondary_testing_agent
+
+reporting_task:
+  description: >
+    Gather all findings, scope endpoints, and statistics compiled during testing.
+    Execute the Report Writer tool with the final SecurityReport structure to compile Markdown and styled HTML reports.
+  expected_output: >
+    A JSON status message showing the paths to the generated security_report.md and security_report.html files.
+  agent: reporting_agent

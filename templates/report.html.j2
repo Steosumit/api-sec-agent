@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #151d30;
+            --text-color: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent-color: #6366f1;
+            --border-color: #1f293d;
+            --critical-color: #ef4444;
+            --high-color: #f97316;
+            --medium-color: #eab308;
+            --low-color: #3b82f6;
+            --info-color: #10b981;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .meta-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .meta-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 5px;
+        }
+
+        .meta-val {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        h2 {
+            font-size: 1.75rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 50px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-top: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #1e293b;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-critical { background-color: rgba(239, 68, 68, 0.2); color: var(--critical-color); border: 1px solid var(--critical-color); }
+        .badge-high { background-color: rgba(249, 115, 22, 0.2); color: var(--high-color); border: 1px solid var(--high-color); }
+        .badge-medium { background-color: rgba(234, 179, 8, 0.2); color: var(--medium-color); border: 1px solid var(--medium-color); }
+        .badge-low { background-color: rgba(59, 130, 246, 0.2); color: var(--low-color); border: 1px solid var(--low-color); }
+        .badge-info { background-color: rgba(16, 185, 129, 0.2); color: var(--info-color); border: 1px solid var(--info-color); }
+
+        pre {
+            background-color: #090d16;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            color: #a7f3d0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+        }
+
+        .finding-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .finding-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .score {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>{{ title }}</h1>
+            <div class="meta-grid">
+                <div class="meta-item">
+                    <div class="meta-label">Target Url</div>
+                    <div class="meta-val">{{ target_url }}</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Assessment Date</div>
+                    <div class="meta-val">{{ scan_date }}</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-label">Methodology</div>
+                    <div class="meta-val">{{ methodology }}</div>
+                </div>
+            </div>
+        </header>
+
+        <h2>Executive Summary</h2>
+        <div class="card">
+            <p>{{ executive_summary }}</p>
+        </div>
+
+        <h2>Scope of Assessment</h2>
+        <div class="card">
+            <ul>
+                {% for endpoint in scope %}
+                <li><code>{{ endpoint }}</code></li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <h2>Risk profile & Statistics</h2>
+        <div class="meta-grid">
+            <div class="meta-item">
+                <div class="meta-label">Critical Findings</div>
+                <div class="meta-val" style="color: var(--critical-color)">{{ risk_summary.get('Critical', 0) }}</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">High Findings</div>
+                <div class="meta-val" style="color: var(--high-color)">{{ risk_summary.get('High', 0) }}</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Medium Findings</div>
+                <div class="meta-val" style="color: var(--medium-color)">{{ risk_summary.get('Medium', 0) }}</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Low / Info Findings</div>
+                <div class="meta-val" style="color: var(--low-color)">{{ risk_summary.get('Low', 0) + risk_summary.get('Informational', 0) }}</div>
+            </div>
+        </div>
+
+        <h2>OWASP API Top 10 Coverage</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>OWASP Category</th>
+                    <th>Assessment Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for category, status in owasp_coverage.items() %}
+                <tr>
+                    <td>{{ category }}</td>
+                    <td>
+                        {% if status == 'Vulnerable' %}
+                        <span class="badge badge-critical">{{ status }}</span>
+                        {% elif status == 'Secure' %}
+                        <span class="badge badge-info">{{ status }}</span>
+                        {% else %}
+                        <span class="badge badge-medium">{{ status }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>Detailed Vulnerability Findings</h2>
+        {% set vuln_findings = [] %}
+        {% for finding in findings %}
+          {% if finding.status == 'vulnerable' %}
+            {% set _ = vuln_findings.append(finding) %}
+          {% endif %}
+        {% endfor %}
+
+        {% if vuln_findings|length == 0 %}
+        <div class="card">
+            <p>No vulnerabilities identified during this security assessment.</p>
+        </div>
+        {% else %}
+            {% for finding in vuln_findings %}
+            <div class="card">
+                <div class="finding-header">
+                    <span class="finding-title">{{ finding.title }}</span>
+                    <div>
+                        <span class="badge badge-{{ finding.severity|lower }}">{{ finding.severity }}</span>
+                        <span class="score" style="color: var(--{{ finding.severity|lower }}-color)"> ({{ finding.cvss_score or 'N/A' }})</span>
+                    </div>
+                </div>
+                <p><strong>Category:</strong> {{ finding.owasp_category }}</p>
+                <p><strong>Target Endpoint:</strong> <code>{{ finding.endpoint }}</code></p>
+                
+                <h3>Description</h3>
+                <p>{{ finding.description }}</p>
+
+                <h3>Evidence</h3>
+                <pre>{{ finding.evidence }}</pre>
+
+                <h3>Reproduction Steps</h3>
+                <ol>
+                    {% for step in finding.reproduction_steps %}
+                    <li>{{ step }}</li>
+                    {% endfor %}
+                </ol>
+
+                <h3>Remediation Recommendations</h3>
+                <p>{{ finding.remediation }}</p>
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <h2>Global Security Recommendations</h2>
+        <div class="card">
+            <ul>
+                {% for recommendation in recommendations %}
+                <li>{{ recommendation }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

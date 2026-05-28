@@ -1,0 +1,22 @@
+# MCP Servers configuration for api-sec-agent
+# Supports transport: stdio, sse, streamable-http
+
+servers:
+  - name: "api-security-tester"
+    transport: "stdio"
+    command: "python"
+    args: ["src/api_sec_agent/mcp_server/server.py"]
+    env:
+      PYTHONPATH: "src"
+
+  # Example SSE server:
+  # - name: "remote-sse-scanner"
+  #   transport: "sse"
+  #   url: "http://localhost:8000/sse"
+  #   headers:
+  #     Authorization: "Bearer your_token_here"
+
+  # Example Streamable HTTP server:
+  # - name: "remote-http-scanner"
+  #   transport: "streamable-http"
+  #   url: "http://localhost:8001/mcp"
