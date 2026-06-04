@@ -1,6 +1,6 @@
-from api_sec_agent.models.endpoint import EndpointInfo, EndpointRegistry
-from api_sec_agent.models.workflow import WorkflowStep, WorkflowSequence
-from api_sec_agent.models.vulnerability import (
+from .endpoint import EndpointInfo, EndpointRegistry
+from .workflow import WorkflowStep, WorkflowSequence
+from .vulnerability import (
     OWASPCategory,
     Severity,
     VulnerabilityFinding,
@@ -8,7 +8,8 @@ from api_sec_agent.models.vulnerability import (
     UnableToAssess,
     EndpointAssessment,
 )
-from api_sec_agent.models.report import SecurityReport
+from .report import SecurityReport
+
 
 __all__ = [
     "EndpointInfo",

@@ -1,6 +1,6 @@
 from typing import List, Optional, Dict, Any
 from pydantic import BaseModel, Field
-from api_sec_agent.models.endpoint import EndpointInfo
+from .endpoint import EndpointInfo
 
 class WorkflowStep(BaseModel):
     order: int = Field(..., description="Sequence step order (1-indexed)")

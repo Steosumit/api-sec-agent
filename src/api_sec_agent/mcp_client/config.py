@@ -4,6 +4,7 @@ import logging
 from typing import List, Dict, Any, Union
 from crewai.mcp import MCPServerStdio, MCPServerHTTP, MCPServerSSE
 from api_sec_agent.context.manager import ContextManager
+from crewai_tools import MCPServerAdapter
 
 logger = logging.getLogger("api_sec_agent.mcp_client.config")
 
@@ -122,3 +123,12 @@ def remove_mcp_server(name: str, config_path: str = CONFIG_PATH) -> bool:
     save_mcp_raw_config(raw_config, config_path)
     logger.info(f"Removed MCP server: {name}")
     return True
+
+def list_tool_information(mcp_client_instances: list):
+    tools_list = {}
+    for mcp_client in mcp_client_instances:
+        with MCPServerAdapter(mcp_client) as tools:
+            tools = [tool.name for tool in tools]
+            tools_list[mcp_client] = tools
+    
+    return tools_list

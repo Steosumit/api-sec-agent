@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import List, Dict
 from pydantic import BaseModel, Field
-from api_sec_agent.models.vulnerability import EndpointAssessment, OWASPCategory, Severity
+from .vulnerability import EndpointAssessment, OWASPCategory, Severity
 
 class SecurityReport(BaseModel):
     title: str = Field(default="REST API Security Assessment Report", description="Title of the report")
